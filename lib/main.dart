@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'services/api_service.dart';
 import 'models/care_partner.dart';
+import 'screens/booking_create_screen.dart';
 
 void main() {
   runApp(const EduCareLinkApp());
@@ -309,6 +310,14 @@ class _HomeScreenState extends State<HomeScreen> {
                     ],
                   ),
                   trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => BookingCreateScreen(carePartner: cp),
+                      ),
+                    );
+                  },
                 ),
               );
             },
